@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgriHorizon</title>
+<link rel="stylesheet" href="style.css"></head><body><main>
+<div class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 48 48" width="38" height="38"><circle cx="24" cy="17" r="7" fill="#f9b72b"/><path d="M6 31q18-12 36 0M6 38q18-12 36 0" stroke="#2e7d32" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div><h1>Agri<b>Horizon</b></h1><small>Cultivons ensemble un avenir vert</small></div><button class="btn acc" onclick="go('compte')">👤 Compte</button></div>
+<div class="clock"><span id="dt"></span><a href="tel:+221767700631">📞 76 770 06 31</a></div></div>
+
+<section class="view on" id="accueil">
+<div class="hero"><span class="tag">🌱 Expertise &amp; Accompagnement Agricole</span><h2>Ensemble, cultivons aujourd’hui <b>les récoltes de demain !</b></h2>
+<p id="hello">Installation de cultures maraîchères, aménagement de vergers, espaces verts, formations certifiantes et suivi technique sur tout le territoire.</p>
+<a class="btn" href="tel:+221767700631">📞 Appeler : 76 770 06 31</a><button class="btn g" onclick="go('formation')">📚 Formations</button></div>
+<div class="wx"><div class="k">MÉTÉO &amp; CONSEIL DU JOUR</div><div class="wxrow"><b id="wxl" style="font-size:18px"></b><select id="reg2" onchange="$('reg').value=this.value;refresh()"></select></div><div class="tip">💡 <b>Conseil terrain :</b> <span id="adv"></span></div><p style="text-align:right;margin:10px 0 0"><a href="#" onclick="go('meteo');return false" style="color:var(--p);font-weight:600">Voir les 14 régions →</a></p></div>
+<div class="grid">
+<button class="tile" onclick="go('formation')"><span class="badge" id="pct">0% lu</span><span>📘</span><b>20 Modules (200 Leçons)</b><small id="prog">0 leçon lue</small></button>
+<button class="tile" onclick="go('quizv')"><span class="badge" style="background:#dff3e0;color:#1b5e20">Certificat</span><span>🏆</span><b>Quiz &amp; Examen Final</b><small>Évaluez vos acquis</small></button>
+<button class="tile" onclick="go('conseil')"><span>💡</span><b>Conseil</b><small>Accompagnement</small></button>
+<button class="tile" onclick="go('compte')"><span>👤</span><b>Mon compte</b><small>Créer / modifier</small></button></div>
+<h2 class="t" style="font-size:13px;letter-spacing:.5px;color:var(--p)">NOTRE SAVOIR-FAIRE</h2>
+<div class="card"><h3>🥬 Cultures maraîchères</h3><p>Installation de cultures maraîchères.</p></div>
+<div class="card"><h3>🍋 Vergers</h3><p>Aménagement de vergers.</p></div>
+<div class="card"><h3>🌳 Espaces verts</h3><p>Création et aménagement d’espaces verts.</p></div>
+<div class="card"><h3>🎓 Formations certifiantes</h3><p>Modules, quiz et examen final avec attestation.</p></div>
+<div class="card"><h3>🤝 Suivi technique</h3><p>Accompagnement sur tout le territoire.</p></div></section>
+
+<section class="view" id="formation"><div id="fm"></div></section>
+<section class="view" id="quizv"><div id="qv"></div></section>
+
+<section class="view" id="meteo"><h2 class="t">Date, heure &amp; région</h2>
+<div class="card"><h3 id="big" style="font-size:28px;margin:0"></h3><p id="dlong"></p><p style="margin-top:8px">Heure GMT (Sénégal)</p></div>
+<select id="reg" onchange="setReg()"></select>
+<div class="card"><h3>🌱 Conseil saisonnier</h3><p id="adv2"></p></div></section>
+
+<section class="view" id="conseil"><h2 class="t">Conseil &amp; accompagnement</h2>
+<div class="card"><h3>Parlez à un conseiller</h3><p>Installation de cultures, vergers, espaces verts, élevage, formations et suivi technique.</p>
+<p style="margin-top:12px"><a class="btn" href="tel:+221767700631">📞 76 770 06 31</a><a class="btn g" href="https://wa.me/221767700631">WhatsApp</a></p></div>
+<div class="card"><h3>Poser ma question</h3><input id="q-n" placeholder="Votre nom"><textarea id="q-m" rows="4" placeholder="Décrivez votre besoin"></textarea>
+<button class="btn g" onclick="sendQ()">Envoyer par WhatsApp</button></div></section>
+
+<section class="view" id="compte"><h2 class="t">Mon compte</h2>
+<div class="card"><input id="c-n" placeholder="Nom complet"><input id="c-t" placeholder="Téléphone" inputmode="tel"><select id="c-r"></select>
+<button class="btn g" onclick="saveU()">Enregistrer</button><p id="c-m"></p></div></section>
+</main>
+<nav><button class="on" data-v="accueil"><span>🏠</span>Accueil</button><button data-v="meteo"><span>☀️</span>Météo</button><button data-v="formation"><span>📖</span>Formation</button><button data-v="quizv"><span>✅</span>Quiz</button><button data-v="conseil"><span>💡</span>Conseil</button><button data-v="compte"><span>👤</span>Compte</button></nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
